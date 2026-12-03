@@ -1,1 +1,1630 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Kwan-Chang · Hvalsø Taekwondo – v11.0</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="Kwan Chang - Officiele logo.jpg">
+<style>
+:root {
+  --bg: #070913;
+  --card: #111526;
+  --card-hover: #161c33;
+  --card-border: #1e2540;
+  --text: #f0f4ff;
+  --muted: #8e98b8;
+  --accent: #e11d48;
+  --accent-soft: rgba(225, 29, 72, 0.15);
+  --green: #10b981;
+  --blue: #3b82f6;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  padding-bottom: 95px;
+  line-height: 1.5;
+}
 
+/* Header */
+header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(7, 9, 19, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--card-border);
+  padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; }
+.header-logo {
+  width: 32px; height: 32px; border-radius: 50%;
+  object-fit: cover; border: 1px solid rgba(225, 29, 72, 0.5);
+  background: #fff;
+}
+.badge-cdt {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  font-size: 0.72rem; font-weight: 800;
+  padding: 4px 10px; border-radius: 999px;
+  white-space: nowrap;
+}
+
+main { padding: 18px 16px; max-width: 720px; margin: 0 auto; }
+h1 { font-size: 1.3rem; margin-bottom: 6px; font-weight: 800; }
+.subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
+
+/* Faner (Views) */
+.view-section { display: none; }
+.view-section.active { display: block; animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Bæltekort */
+.belt-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.belt-header {
+  padding: 14px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; user-select: none;
+}
+.belt-header:hover { background: var(--card-hover); }
+.belt-left { display: flex; align-items: center; gap: 12px; }
+.belt-indicator {
+  width: 36px; height: 14px; border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.25);
+  position: relative; overflow: hidden; flex-shrink: 0;
+}
+.belt-snip { position: absolute; right: 4px; top: 0; bottom: 0; width: 5px; }
+.belt-snip-2 { position: absolute; right: 11px; top: 0; bottom: 0; width: 5px; }
+.belt-snip-3 { position: absolute; right: 18px; top: 0; bottom: 0; width: 5px; }
+.belt-title { font-weight: 700; font-size: 1rem; color: #fff; }
+.belt-desc { color: var(--muted); font-size: 0.8rem; }
+.belt-count {
+  background: #1a2038; color: #cbd5e1;
+  font-size: 0.75rem; padding: 4px 10px; border-radius: 99px; font-weight: 600;
+}
+.belt-body {
+  display: none;
+  padding: 12px;
+  background: #090c18;
+  border-top: 1px solid var(--card-border);
+}
+.belt-card.open .belt-body { display: block; }
+
+/* Teknikkort */
+.tech-card {
+  background: #13182b;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+.tech-card.teori-card {
+  border-color: rgba(16, 185, 129, 0.4);
+  background: #101929;
+}
+.tech-header {
+  padding: 11px 13px;
+  display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer;
+}
+.tech-kr { font-weight: 700; font-size: 0.94rem; color: #fff; }
+.tech-da { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+.tag {
+  font-size: 0.68rem; padding: 3px 8px; border-radius: 6px;
+  font-weight: 700; background: #1e2642; color: #93c5fd; white-space: nowrap; margin-left: 8px;
+}
+.tag.teori-tag { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+.tag.custom-tag { background: rgba(251, 191, 36, 0.16); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.35); }
+.tech-details {
+  display: none;
+  padding: 12px 13px;
+  border-top: 1px solid var(--card-border);
+  background: #0c0f1d; font-size: 0.86rem; color: #d1d5db;
+}
+.tech-card.open .tech-details { display: block; }
+.tech-id-badge {
+  display: inline-block; margin-top: 10px; font-family: monospace;
+  font-size: 0.74rem; color: #fbbf24; background: rgba(251, 191, 36, 0.14);
+  padding: 3px 8px; border-radius: 5px;
+}
+
+/* TEORI-LAYOUT */
+.theory-section {
+  background: #12172a;
+  border: 1px solid #1f2746;
+  border-radius: 9px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.theory-section:last-child { margin-bottom: 0; }
+.theory-heading {
+  font-size: 0.8rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 0.04em; color: #fb7185; margin-bottom: 6px;
+  display: flex; align-items: center; gap: 6px;
+}
+.vocab-grid { display: grid; grid-template-columns: 1fr; gap: 5px; }
+.vocab-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 12px; padding: 5px 0; border-bottom: 1px dashed rgba(255,255,255,0.07);
+  font-size: 0.84rem;
+}
+.vocab-row:last-child { border-bottom: none; }
+.vocab-kr { font-weight: 700; color: #93c5fd; flex-shrink: 0; }
+.vocab-da { color: #e2e8f0; text-align: right; }
+.law-box {
+  background: rgba(225, 29, 72, 0.1); border-left: 3px solid var(--accent);
+  padding: 9px 11px; border-radius: 4px; margin-top: 6px;
+  font-size: 0.83rem; color: #f1f5f9;
+}
+.point-badge {
+  display: inline-block; background: rgba(16, 185, 129, 0.2); color: #6ee7b7;
+  font-weight: 800; font-size: 0.76rem; padding: 2px 7px; border-radius: 5px;
+}
+
+/* Medie-knapper, Egne Medier & Slow-motion */
+.media-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.btn-media {
+  background: #1e2642; color: #93c5fd; border: 1px solid #2e3b66;
+  padding: 7px 11px; border-radius: 8px; font-weight: 700; font-size: 0.78rem; cursor: pointer;
+}
+.btn-media.user-upload {
+  background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4);
+}
+.media-preview { margin-top: 10px; display: none; }
+.media-preview img, .media-preview video,
+.user-media-item img, .user-media-item video {
+  width: 100%; max-height: 290px; object-fit: cover;
+  border-radius: 8px; border: 1px solid var(--card-border);
+  background: #000;
+}
+.zoomable-img { cursor: zoom-in; }
+
+.video-wrap { display: flex; flex-direction: column; gap: 6px; }
+.btn-slowmo {
+  align-self: flex-start;
+  background: #1a223d; color: #cbd5e1; border: 1px solid #2e3b66;
+  padding: 6px 11px; border-radius: 7px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+}
+.btn-slowmo.active {
+  background: rgba(251, 191, 36, 0.18); color: #fcd34d; border-color: rgba(251, 191, 36, 0.5);
+}
+
+/* Udøverens eget medie-galleri på kortet */
+.user-media-gallery { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+.user-media-item {
+  background: #13182b; border: 1px solid #263154; border-radius: 10px; padding: 8px;
+}
+.user-media-bar {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;
+}
+.user-media-label { font-size: 0.74rem; font-weight: 700; color: #6ee7b7; }
+.btn-del-media {
+  background: rgba(225, 29, 72, 0.16); color: #fda4af; border: 1px solid rgba(225, 29, 72, 0.35);
+  padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+}
+
+/* Redigér / Slet egne noter */
+.custom-note-actions {
+  display: flex; gap: 8px; margin-top: 10px; padding-top: 10px;
+  border-top: 1px dashed rgba(255,255,255,0.08);
+}
+.btn-note-edit {
+  background: #1e2642; color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.35);
+  padding: 6px 10px; border-radius: 7px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+}
+.btn-note-del {
+  background: rgba(225, 29, 72, 0.15); color: #fda4af; border: 1px solid rgba(225, 29, 72, 0.4);
+  padding: 6px 10px; border-radius: 7px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+}
+.inline-edit-form {
+  display: none; flex-direction: column; gap: 7px; margin-top: 10px;
+  background: #111526; padding: 10px; border-radius: 8px; border: 1px solid #2e3b66;
+}
+.inline-edit-form.open { display: flex; }
+
+/* Fuldskærms Billede-zoom (Lightbox) */
+.lightbox {
+  display: none; position: fixed; inset: 0; z-index: 999;
+  background: rgba(4, 6, 14, 0.95); backdrop-filter: blur(6px);
+  align-items: center; justify-content: center; flex-direction: column; padding: 16px;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 100%; max-height: 82vh; object-fit: contain;
+  border-radius: 10px; border: 1px solid var(--card-border);
+}
+.lightbox-close {
+  margin-top: 14px; background: var(--accent); color: #fff; border: none;
+  padding: 10px 22px; border-radius: 99px; font-weight: 800; font-size: 0.88rem; cursor: pointer;
+}
+
+/* Tilføj egen teknik formular */
+.custom-box {
+  margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--card-border);
+}
+.btn-add-custom {
+  width: 100%; background: rgba(225, 29, 72, 0.12); color: #fda4af;
+  border: 1px dashed rgba(225, 29, 72, 0.4); border-radius: 9px;
+  padding: 9px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+}
+.custom-form { display: none; margin-top: 10px; gap: 8px; flex-direction: column; }
+.custom-form.open { display: flex; }
+.input-field {
+  width: 100%; background: var(--card); color: var(--text);
+  border: 1px solid var(--card-border); border-radius: 8px;
+  padding: 9px 12px; font-size: 0.88rem; outline: none;
+}
+.btn-save {
+  background: var(--accent); color: #fff; border: none;
+  padding: 10px 14px; border-radius: 8px; font-weight: 700; cursor: pointer;
+}
+
+/* Pensum Søg & Gitter-filter */
+.search-input {
+  width: 100%; background: var(--card); color: var(--text);
+  border: 1px solid var(--card-border); border-radius: 10px;
+  padding: 11px 14px; font-size: 0.92rem; outline: none; margin-bottom: 12px;
+}
+.filter-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+  gap: 8px; margin-bottom: 16px;
+}
+.filter-chip {
+  background: var(--card); color: var(--muted); border: 1px solid var(--card-border);
+  padding: 9px 8px; border-radius: 10px; font-size: 0.8rem; font-weight: 700;
+  cursor: pointer; text-align: center; transition: all 0.15s ease;
+}
+.filter-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* SKRÆDDERSYET BÆLTEVÆLGER I QUIZZEN */
+.custom-picker-wrap { position: relative; margin-bottom: 12px; }
+.picker-label { display: block; font-size: 0.82rem; font-weight: 700; color: #93c5fd; margin-bottom: 6px; }
+.picker-trigger {
+  width: 100%; background: var(--card); border: 1px solid #2e3b66;
+  border-radius: 12px; padding: 12px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; user-select: none; color: var(--text);
+}
+.picker-trigger:hover { background: var(--card-hover); }
+.picker-dropdown {
+  display: none; background: #0d1120; border: 1px solid #2e3b66;
+  border-radius: 12px; margin-top: 6px; overflow: hidden;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.65);
+}
+.picker-dropdown.open { display: block; }
+.picker-option {
+  padding: 11px 14px; display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.05); cursor: pointer;
+}
+.picker-option:last-child { border-bottom: none; }
+.picker-option:hover, .picker-option.selected { background: #19213d; }
+
+/* Tilvalg af tidligere kup i Quizzen */
+.prev-belts-panel {
+  display: none; background: #10162b; border: 1px solid #2e3b66;
+  border-radius: 12px; padding: 12px 14px; margin-bottom: 14px;
+}
+.prev-belts-panel.visible { display: block; }
+.prev-belts-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 10px; gap: 8px; flex-wrap: wrap;
+}
+.prev-belts-title { font-size: 0.82rem; font-weight: 700; color: #93c5fd; }
+.btn-toggle-all-prev {
+  background: var(--accent-soft); color: #fda4af; border: 1px solid rgba(225, 29, 72, 0.45);
+  padding: 5px 10px; border-radius: 7px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+  white-space: nowrap;
+}
+.prev-belts-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+.prev-belt-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--card); color: var(--muted); border: 1px solid var(--card-border);
+  padding: 7px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 700;
+  cursor: pointer; user-select: none;
+}
+.prev-belt-chip.active {
+  background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border-color: var(--green);
+}
+.mini-belt-dot {
+  width: 14px; height: 8px; border-radius: 2px;
+  border: 1px solid rgba(255,255,255,0.3); position: relative; display: inline-block;
+}
+
+.quiz-box {
+  background: var(--card); border: 1px solid var(--card-border);
+  border-radius: 14px; padding: 18px; margin-bottom: 14px;
+}
+.quiz-top-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.quiz-score { font-size: 0.82rem; font-weight: 700; color: #fbbf24; }
+.quiz-belt-tag {
+  font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+  background: #1e2642; color: #93c5fd;
+}
+.quiz-q { font-size: 1.05rem; font-weight: 800; margin-bottom: 14px; color: #fff; }
+.quiz-opt {
+  width: 100%; text-align: left; background: #161c33; color: var(--text);
+  border: 1px solid #242d4d; border-radius: 10px; padding: 12px 14px;
+  margin-bottom: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+}
+.quiz-opt.correct { background: rgba(16, 185, 129, 0.2); border-color: var(--green); color: #6ee7b7; }
+.quiz-opt.wrong { background: rgba(225, 29, 72, 0.2); border-color: var(--accent); color: #fda4af; }
+
+/* Klubinfo Sektion */
+.club-hero {
+  display: flex; align-items: center; gap: 16px;
+  background: linear-gradient(145deg, #13182b, #0c1020);
+  border: 1px solid var(--card-border);
+  border-radius: 16px; padding: 16px; margin-bottom: 14px;
+}
+.club-logo-large {
+  width: 80px; height: 80px; border-radius: 50%;
+  object-fit: cover; flex-shrink: 0; border: 2px solid var(--accent); background: #fff;
+}
+.club-hero-title { font-size: 1.1rem; font-weight: 800; color: #fff; line-height: 1.25; }
+.club-hero-sub { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+.info-card {
+  background: var(--card); border: 1px solid var(--card-border);
+  border-radius: 14px; padding: 16px; margin-bottom: 12px;
+}
+.schedule-row {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #161c33; border: 1px solid #242d4d;
+  border-radius: 10px; padding: 12px 14px; margin-top: 10px;
+}
+.schedule-team { font-weight: 700; font-size: 0.92rem; color: #fff; }
+.schedule-target { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+.schedule-time {
+  background: var(--accent-soft); color: #fda4af;
+  border: 1px solid rgba(225, 29, 72, 0.35);
+  font-weight: 700; font-size: 0.82rem; padding: 5px 10px;
+  border-radius: 8px; white-space: nowrap; margin-left: 10px;
+}
+.rule-list { list-style: none; margin-top: 8px; font-size: 0.86rem; color: #d1d5db; }
+.rule-list li { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.rule-list li:last-child { border-bottom: none; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.contact-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #1e2642; color: #93c5fd; text-decoration: none;
+  font-weight: 700; font-size: 0.86rem; padding: 10px 14px;
+  border-radius: 10px; border: 1px solid #2e3b66;
+}
+.contact-btn.fb {
+  background: rgba(59, 130, 246, 0.16); color: #93c5fd; border-color: rgba(59, 130, 246, 0.4);
+}
+
+/* Bundnavigation */
+nav.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(11, 14, 26, 0.96); backdrop-filter: blur(10px);
+  border-top: 1px solid var(--card-border);
+  display: flex; justify-content: space-around; padding: 8px 0 12px;
+}
+.nav-btn {
+  background: none; border: none;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  color: var(--muted); font-size: 0.75rem; font-weight: 600; cursor: pointer; flex: 1;
+}
+.nav-btn.active { color: #fb7185; }
+.nav-icon { font-size: 1.3rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img src="Kwan Chang - Officiele logo.jpg" alt="Logo" class="header-logo" onerror="this.style.display='none'">
+    <span>Hvalsø Taekwondo</span>
+  </div>
+  <div class="badge-cdt">v11.0 · EGNE MEDIER</div>
+</header>
+
+<main>
+  <!-- FANE 1: BÆLTER -->
+  <section id="view-belts" class="view-section active">
+    <h1>Klubbens Bæltegrader (10. kup – 1. dan)</h1>
+    <p class="subtitle">Tryk på en bæltegrad for at åbne pensum, teori og tilføje dine egne noter, billeder eller træningsvideoer.</p>
+    <div id="belts-container"></div>
+  </section>
+
+  <!-- FANE 2: PENSUM -->
+  <section id="view-pensum" class="view-section">
+    <h1>Hele Klubpensum (A–Å)</h1>
+    <p class="subtitle">Søg på koreansk eller dansk navn på tværs af alle bæltegrader, eller vælg en kategori i gitteret herunder.</p>
+    <input type="text" id="pensum-search" class="search-input" placeholder="Søg efter teknik, teori eller dansk ord (fx Dollyeo, § 13 eller rundspark)..." oninput="renderPensumCatalog()">
+    <div class="filter-grid" id="category-filters">
+      <button class="filter-chip active" onclick="setCatFilter('Alle', this)">Alle</button>
+      <button class="filter-chip" onclick="setCatFilter('Stande', this)">Stande</button>
+      <button class="filter-chip" onclick="setCatFilter('Blokering', this)">Blokering</button>
+      <button class="filter-chip" onclick="setCatFilter('Slag', this)">Slag</button>
+      <button class="filter-chip" onclick="setCatFilter('Spark', this)">Spark</button>
+      <button class="filter-chip" onclick="setCatFilter('Poomsae', this)">Poomsae</button>
+      <button class="filter-chip" onclick="setCatFilter('Fysik/Kamp', this)">Fysik/Kamp</button>
+      <button class="filter-chip" onclick="setCatFilter('Teori', this)">Teori</button>
+    </div>
+    <div id="catalog-container"></div>
+  </section>
+
+  <!-- FANE 3: QUIZ -->
+  <section id="view-quiz" class="view-section">
+    <h1>Pensum Quiz 🎯</h1>
+    <p class="subtitle">Vælg din bæltegrad i boksen herunder, og klik de tidligere kup-grader til eller fra, som du vil have med i quizzen.</p>
+
+    <div class="custom-picker-wrap">
+      <span class="picker-label">1. Vælg hvilken bæltegrad du øver til (klik for at skifte):</span>
+      <div class="picker-trigger" id="quiz-picker-trigger" onclick="toggleQuizDropdown()">
+        <div class="belt-left" id="quiz-picker-selected"></div>
+        <span class="belt-count">Skift bælte ▼</span>
+      </div>
+      <div class="picker-dropdown" id="quiz-picker-dropdown"></div>
+    </div>
+
+    <div class="prev-belts-panel visible" id="prev-belts-panel">
+      <div class="prev-belts-header">
+        <span class="prev-belts-title">2. Tilvælg tidligere bæltegrader (kun bagudgående):</span>
+        <button class="btn-toggle-all-prev" id="btn-toggle-all-prev" onclick="toggleAllPreviousBelts()">Vælg alle tidligere</button>
+      </div>
+      <div class="prev-belts-grid" id="prev-belts-grid"></div>
+    </div>
+
+    <div class="quiz-box">
+      <div class="quiz-top-meta">
+        <div class="quiz-score" id="quiz-score">Rigtige: 0 / 0</div>
+        <div class="quiz-belt-tag" id="quiz-current-belt-tag">4. kup</div>
+      </div>
+      <div class="quiz-q" id="quiz-question">Indlæser spørgsmål...</div>
+      <div id="quiz-options"></div>
+      <button class="btn-save" style="margin-top:10px; width:100%;" onclick="nextQuizQuestion()">Næste spørgsmål ➔</button>
+    </div>
+  </section>
+
+  <!-- FANE 4: KLUBINFO -->
+  <section id="view-info" class="view-section">
+    <h1>Klubinfo ℹ️</h1>
+    <p class="subtitle">Træningstider, holdopdeling, dojang-etikette og kontakt for Kwan-Chang Hvalsø Taekwondo.</p>
+
+    <div class="club-hero">
+      <img src="Kwan Chang - Officiele logo.jpg" alt="Kwan-Chang Hvalsø Taekwondo Logo" class="club-logo-large" onerror="this.style.display='none'">
+      <div>
+        <div class="club-hero-title">Kwan-Chang · Hvalsø Taekwondo</div>
+        <div class="club-hero-sub">Officielt klubpensum, træningstider og medlemsinfo.</div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="tech-kr">🕒 Træningsdage: Tirsdag & Torsdag</div>
+      <p style="font-size:0.83rem; color:var(--muted); margin-top:3px;">Vi træner fast hver tirsdag og torsdag fordelt på to hold:</p>
+
+      <div class="schedule-row">
+        <div>
+          <div class="schedule-team">Hold 1</div>
+          <div class="schedule-target">Typisk for kæmpere op til gult bælte (10. – 9. kup)</div>
+        </div>
+        <div class="schedule-time">17:30 – 18:30</div>
+      </div>
+
+      <div class="schedule-row">
+        <div>
+          <div class="schedule-team">Hold 2</div>
+          <div class="schedule-target">Alt efter gult bælte og opefter (8. kup – Dan)</div>
+        </div>
+        <div class="schedule-time">18:30 – 19:30</div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="tech-kr">🙇 Dojang-etikette & Regler</div>
+      <ul class="rule-list">
+        <li>• Buk altid mod flaget og instruktøren, når du træder ind i eller forlader dojangen.</li>
+        <li>• Mød til tiden i ren og pæn dobok med korrekt bundet bælte.</li>
+        <li>• Sko, ure, ringe og smykker tages af før træning af hensyn til sikkerheden.</li>
+        <li>• Vis gensidig respekt og hjælp dine klubkammerater under træningen.</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <div class="tech-kr">✉️ Kontakt & Fællesskab</div>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:4px;">Har du spørgsmål til træning, eller vil du følge med i klubbens hverdag, kan du kontakte os eller finde os her:</p>
+      <div class="contact-links">
+        <a href="mailto:hvalsoetkd@gmail.com" class="contact-btn">📧 hvalsoetkd@gmail.com</a>
+        <a href="https://www.facebook.com/groups/kwanchang/" target="_blank" rel="noopener noreferrer" class="contact-btn fb">👥 Vores facebook gruppe</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Fuldskærms Billede-zoom (Lightbox) -->
+<div id="img-lightbox" class="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" alt="Forstørret billede" onclick="event.stopPropagation()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕ Luk billede</button>
+</div>
+
+<!-- Skjult filvælger til udøverens egne billeder/videoer -->
+<input type="file" id="hidden-media-input" accept="image/*,video/*" style="display:none" onchange="handleUserMediaSelected(event)">
+
+<!-- Bundnavigation -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="switchView('belts', this)">
+    <span class="nav-icon">🥋</span><span>Bælter</span>
+  </button>
+  <button class="nav-btn" onclick="switchView('pensum', this)">
+    <span class="nav-icon">📘</span><span>Pensum</span>
+  </button>
+  <button class="nav-btn" onclick="switchView('quiz', this)">
+    <span class="nav-icon">🎯</span><span>Quiz</span>
+  </button>
+  <button class="nav-btn" onclick="switchView('info', this)">
+    <span class="nav-icon">ℹ️</span><span>Klubinfo</span>
+  </button>
+</nav>
+
+<script>
+const SKY_MEDIA_PATH = "media/";
+
+// ============================================================================
+// 1. SAFESTORAGE (Til udøverens egne tekstnoter)
+// ============================================================================
+const memoryBackup = {};
+const safeStorage = {
+  getItem(key) {
+    try { return window.localStorage.getItem(key); }
+    catch (e) { return memoryBackup[key] || null; }
+  },
+  setItem(key, val) {
+    try { window.localStorage.setItem(key, val); }
+    catch (e) { memoryBackup[key] = String(val); }
+  }
+};
+
+// ============================================================================
+// 2. INDEXEDDB MEDIE-BIBLIOTEK (Til udøverens egne billeder & videoer)
+// ============================================================================
+const UserMediaDB = {
+  db: null,
+  init() {
+    return new Promise((resolve) => {
+      if (!window.indexedDB) { resolve(null); return; }
+      const req = indexedDB.open("KwanChangMediaDB", 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains("media")) {
+          const store = db.createObjectStore("media", { keyPath: "id", autoIncrement: true });
+          store.createIndex("techId", "techId", { unique: false });
+        }
+      };
+      req.onsuccess = (e) => { this.db = e.target.result; resolve(this.db); };
+      req.onerror = () => resolve(null);
+    });
+  },
+  add(techId, file) {
+    return new Promise((resolve, reject) => {
+      if (!this.db) { reject("Database ikke klar"); return; }
+      const tx = this.db.transaction("media", "readwrite");
+      const store = tx.objectStore("media");
+      const type = file.type.startsWith("video/") ? "video" : "image";
+      const req = store.add({
+        techId: techId,
+        type: type,
+        blob: file,
+        name: file.name || (type === "video" ? "Egen video" : "Eget billede"),
+        createdAt: Date.now()
+      });
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject("Kunne ikke gemme filen");
+    });
+  },
+  getByTech(techId) {
+    return new Promise((resolve) => {
+      if (!this.db) { resolve([]); return; }
+      const tx = this.db.transaction("media", "readonly");
+      const idx = tx.objectStore("media").index("techId");
+      const req = idx.getAll(techId);
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => resolve([]);
+    });
+  },
+  remove(id) {
+    return new Promise((resolve) => {
+      if (!this.db) { resolve(); return; }
+      const tx = this.db.transaction("media", "readwrite");
+      tx.objectStore("media").delete(id);
+      tx.oncomplete = () => resolve();
+    });
+  }
+};
+
+// ============================================================================
+// 3. BÆLTER & PENSUM
+// ============================================================================
+const BELTS = [
+  { id: "10kup", order: 0,  title: "10. kup", desc: "Hvidt bælte med gul snip", bg: "#ffffff", snip: "#facc15", snipCount: 1 },
+  { id: "9kup",  order: 1,  title: "9. kup",  desc: "Gult bælte",               bg: "#facc15", snip: null,      snipCount: 0 },
+  { id: "8kup",  order: 2,  title: "8. kup",  desc: "Orange bælte",             bg: "#f97316", snip: null,      snipCount: 0 },
+  { id: "7kup",  order: 3,  title: "7. kup",  desc: "Grønt bælte",              bg: "#22c55e", snip: null,      snipCount: 0 },
+  { id: "6kup",  order: 4,  title: "6. kup",  desc: "Blåt bælte",               bg: "#3b82f6", snip: null,      snipCount: 0 },
+  { id: "5kup",  order: 5,  title: "5. kup",  desc: "Blåt bælte med rød snip",  bg: "#3b82f6", snip: "#ef4444", snipCount: 1 },
+  { id: "4kup",  order: 6,  title: "4. kup",  desc: "Rødt bælte",               bg: "#ef4444", snip: null,      snipCount: 0 },
+  { id: "3kup",  order: 7,  title: "3. kup",  desc: "Rødt bælte m. 1 sort snip",bg: "#ef4444", snip: "#111827", snipCount: 1 },
+  { id: "2kup",  order: 8,  title: "2. kup",  desc: "Rødt bælte m. 2 sorte snipper", bg: "#ef4444", snip: "#111827", snipCount: 2 },
+  { id: "1kup",  order: 9,  title: "1. kup",  desc: "Rødt bælte m. 3 sorte snipper", bg: "#ef4444", snip: "#111827", snipCount: 3 },
+  { id: "1dan",  order: 10, title: "1. dan / Poom", desc: "Sort bælte",         bg: "#111827", snip: "#facc15", snipCount: 1 }
+];
+
+const CURRICULUM = [
+  // ================= 10. KUP =================
+  { belt: "10kup", cat: "Stande", kr: "Moa seogi", da: "Samlet stand", desc: "Fødderne helt samlet, strakte ben og ret ryg.", fileId: "10_s1" },
+  { belt: "10kup", cat: "Stande", kr: "Naranhi seogi / Gibon junbi seogi", da: "Parallel klarstand", desc: "En fodlængdes afstand mellem fødderne, knyttede hænder en knytnæve foran bæltet.", fileId: "10_s2" },
+  { belt: "10kup", cat: "Stande", kr: "Juchum seogi", da: "Hestestand", desc: "To fodlængders bredde, parallelle fødder, dybt bøjede knæ og ret ryg.", fileId: "10_s3" },
+  { belt: "10kup", cat: "Stande", kr: "Ap seogi", da: "Kort gå-stand", desc: "Naturlig skridtlængde, begge ben næsten strakte.", fileId: "10_s4" },
+  { belt: "10kup", cat: "Stande", kr: "Ap koobi seogi", da: "Lang forlæns stand", desc: "1,5 skridtlængde, 70% vægt på forreste bøjede ben, bagerste ben strakt.", fileId: "10_s5" },
+  { belt: "10kup", cat: "Blokering", kr: "Arae hechyo makki", da: "Lav dobbelt adskillende blokering", desc: "Krydsede arme foran brystet føres skråt nedad til siderne.", fileId: "10_b1" },
+  { belt: "10kup", cat: "Blokering", kr: "Arae makki", da: "Lav blokering", desc: "Blokering nedad med ydersiden af underarmen en knytnæve over låret.", fileId: "10_b2" },
+  { belt: "10kup", cat: "Blokering", kr: "Momtong an makki", da: "Indadgående blokering i kropshøjde", desc: "Blokering udefra og indad foran solar plexus (med modsat arm af forreste ben).", fileId: "10_b3" },
+  { belt: "10kup", cat: "Blokering", kr: "Eolgool makki", da: "Høj blokering", desc: "Blokering opad over panden i en vinkel mod slag oppefra.", fileId: "10_b4" },
+  { belt: "10kup", cat: "Slag", kr: "Momtong jireugi", da: "Knytnæveslag i kropshøjde", desc: "Lige slag mod solar plexus med de to store knoer (jumeok).", fileId: "10_sl1" },
+  { belt: "10kup", cat: "Slag", kr: "Eolgool jireugi", da: "Højt knytnæveslag", desc: "Lige knytnæveslag i ansigtshøjde (mod overlæbe/næse).", fileId: "10_sl2" },
+  { belt: "10kup", cat: "Spark", kr: "Ap ollyeo chagi", da: "Forlæns strakt bensving", desc: "Sving med helt strakt ben op i hovedhøjde for smidighed og balance.", fileId: "10_sp1" },
+  { belt: "10kup", cat: "Spark", kr: "Ap chagi", da: "Frontspark", desc: "Snapspark lige frem, rammer med apchuk (fodballen).", fileId: "10_sp2" },
+  { belt: "10kup", cat: "Fysik/Kamp", kr: "Hosinsul 10. kup", da: "Frigørelse fra håndledsgreb", desc: "Frigørelse mod angriberens svage led (tommelfingeråbningen).", fileId: "10_fy1" },
+  { belt: "10kup", cat: "Fysik/Kamp", kr: "Kyorugi & Fysik 10. kup", da: "Kampstand, steps & grundfysik", desc: "Kyorugi junbi seogi, basale steps samt arm-, mave- og knæbøjninger.", fileId: "10_fy2" },
+  {
+    belt: "10kup", cat: "Teori", kr: "Teori 10. kup – Grundbegreber, Kommandoer & Tal", da: "Hvad Taekwondo betyder, kropssektioner og tælling 1–10", fileId: "10_te1",
+    desc: `
+      <div class="theory-section">
+        <div class="theory-heading">🥋 Hvad betyder Taekwondo?</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">Tae (태)</span><span class="vocab-da">Fod / Spark / At knuse med foden</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Kwon (권)</span><span class="vocab-da">Knytnæve / Slag eller blokering med hånden</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Do (도)</span><span class="vocab-da">Vej / Kunst / Mental livsfilosofi</span></div>
+        </div>
+      </div>
+      <div class="theory-section">
+        <div class="theory-heading">🏛️ Dojang-udtryk & Kommandoer</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">Dojang</span><span class="vocab-da">Træningssal ("Stedet hvor man finder vejen")</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Dobok / Tii</span><span class="vocab-da">Træningsdragt / Bælte</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Charyeot / Kyeongnye</span><span class="vocab-da">Ret (giv agt) / Buk (hils)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Junbi / Shijak</span><span class="vocab-da">Klar / Begynd (start)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Geuman / Swieo</span><span class="vocab-da">Stop (tilbage til udgangspunkt) / Rør (slap af)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Dora / Dwiro dora</span><span class="vocab-da">Vend / Omkring (180 grader)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Kihap</span><span class="vocab-da">Kampråb (samler indre energi og åndedræt)</span></div>
+        </div>
+      </div>
+      <div class="theory-section">
+        <div class="theory-heading">🎯 Kropssektioner & Retninger</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">Arae</span><span class="vocab-da">Lav sektion (fra bæltestedet og ned)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Momtong</span><span class="vocab-da">Midtersektion / Kroppen (bælte til skuldre)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Eolgool</span><span class="vocab-da">Høj sektion (fra skuldre/hals og op)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">An / Bakat</span><span class="vocab-da">Indadgående / Udadgående</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Ap / Yeop / Dwi</span><span class="vocab-da">Forlæns (frem) / Sidelæns / Baglæns</span></div>
+        </div>
+      </div>
+      <div class="theory-section">
+        <div class="theory-heading">🔢 Koreanske mængdetal (1 til 10)</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">1: Hana · 2: Doul</span><span class="vocab-da">3: Set · 4: Net · 5: Daseot</span></div>
+          <div class="vocab-row"><span class="vocab-kr">6: Yeoseot · 7: Ilgop</span><span class="vocab-da">8: Yeodeol · 9: Ahop · 10: Yeol</span></div>
+        </div>
+      </div>
+    `
+  },
+
+  // ================= 9. KUP =================
+  { belt: "9kup", cat: "Poomsae", kr: "Taegeuk Il (1.) Jang", da: "Første serie (Keon = Himmelen)", desc: "18 tællinger. Grundlæggende stande, blokeringer, slag og Ap chagi.", fileId: "9_p1" },
+  { belt: "9kup", cat: "Blokering", kr: "Momtong bakat makki", da: "Udadgående blokering i kropshøjde", desc: "Blokering indefra og ud med ydersiden af underarmen.", fileId: "9_b1" },
+  { belt: "9kup", cat: "Blokering", kr: "Hansonnal momtong bakat makki", da: "Enkelt håndkantsblokering", desc: "Udadgående blokering med åben håndkants-teknik.", fileId: "9_b2" },
+  { belt: "9kup", cat: "Slag", kr: "Sonnal mok chigi", da: "Håndkants-slag mod halsen", desc: "Slag med håndkanten (sonnal) ind mod tinding/hals.", fileId: "9_sl1" },
+  { belt: "9kup", cat: "Spark", kr: "Bandal chagi", da: "Halvmånespark", desc: "45-graders spark i kropshøjde med vristen (baldeung).", fileId: "9_sp1" },
+  { belt: "9kup", cat: "Spark", kr: "An chagi / Bakat chagi", da: "Ind-/udadgående halvcirkelspark", desc: "Buespark indad eller udad med strakt ben.", fileId: "9_sp2" },
+  { belt: "9kup", cat: "Fysik/Kamp", kr: "Sambeon / Hanbeon kyorugi 9. kup", da: "3- og 1-skridtskamp", desc: "Aftalt kamp med fokus på afstand, blokering og modangreb.", fileId: "9_fy1" },
+  { belt: "9kup", cat: "Fysik/Kamp", kr: "Hosinsul & Kyorugi 9. kup", da: "Håndledsgreb & Bandal chagi på puder", desc: "Frigørelser samt sparketræning på puder/vest.", fileId: "9_fy2" },
+  {
+    belt: "9kup", cat: "Teori", kr: "Teori 9. kup – Keon, Grader, Træfpunkter & Ordenstal", da: "Symbolikken i 1. Jang, Kup/Poom/Dan og ordenstal 1.–10.", fileId: "9_te1",
+    desc: `
+      <div class="theory-section">
+        <div class="theory-heading">☀️ Taegeuk Il (1.) Jang – Keon</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">Poomsae</span><span class="vocab-da">Sammensatte grundteknikker mod imaginære modstandere</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Keon (건)</span><span class="vocab-da">Himmelen og lyset (Begyndelsen på alt liv – 18 tællinger)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Gult bælte</span><span class="vocab-da">Symboliserer jorden, hvori spiren slår rødder</span></div>
+        </div>
+      </div>
+      <div class="theory-section">
+        <div class="theory-heading">🦶 Træfpunkter & Kropsdele</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">Jumeok</span><span class="vocab-da">Knytnæve (man rammer med de to store knoer)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Sonnal</span><span class="vocab-da">Håndkant (ydersiden af åben hånd med bøjet tommel)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Apchuk</span><span class="vocab-da">Fodballen (træfpunkt ved Ap chagi)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Baldeung</span><span class="vocab-da">Vristen (træfpunkt ved Bandal chagi og Dollyeo chagi)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Mok</span><span class="vocab-da">Hals (mål ved Sonnal mok chigi)</span></div>
+        </div>
+      </div>
+      <div class="theory-section">
+        <div class="theory-heading">🎓 Gradinddeling & Titler</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">Kup</span><span class="vocab-da">Elevgrad (tælles ned fra 10. kup til 1. kup)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Poom</span><span class="vocab-da">Sortbæltegrad for udøvere under 15 år (rød/sort bælte)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Dan</span><span class="vocab-da">Sortbæltegrad / Mestergrad (fra 15 år og op, 1.–9. dan)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Kyosanim / Sabumnim</span><span class="vocab-da">Instruktør (1.–3. dan) / Mesterinstruktør (fra 4. dan)</span></div>
+        </div>
+      </div>
+      <div class="theory-section">
+        <div class="theory-heading">🔢 Sino-koreanske ordenstal (1. til 10.)</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">1.: Il · 2.: Yi</span><span class="vocab-da">3.: Sam · 4.: Sa · 5.: Oh</span></div>
+          <div class="vocab-row"><span class="vocab-kr">6.: Yook · 7.: Chil</span><span class="vocab-da">8.: Pal · 9.: Goo · 10.: Ship</span></div>
+        </div>
+      </div>
+    `
+  },
+
+  // ================= 8. KUP =================
+  { belt: "8kup", cat: "Poomsae", kr: "Taegeuk Yi (2.) Jang", da: "Anden serie (Tae = Søen/Glæde)", desc: "18 tællinger. Fokus på høje slag og kontrollerede spark.", fileId: "8_p1" },
+  { belt: "8kup", cat: "Stande", kr: "Dwi koobi seogi", da: "Bagudlænet vinkelstand (L-stand)", desc: "70% vægt på bagerste ben, 30% på forreste. Fødderne danner en 90° vinkel.", fileId: "8_s1" },
+  { belt: "8kup", cat: "Blokering", kr: "Sonnal momtong makki", da: "Dobbelt håndkantsblokering", desc: "Udføres i Dwi koobi seogi med begge hænder åbne.", fileId: "8_b1" },
+  { belt: "8kup", cat: "Slag", kr: "Seweo jireugi", da: "Slag med lodret knytnæve", desc: "Knytnæveslag hvor tommelfingersiden vender opad.", fileId: "8_sl1" },
+  { belt: "8kup", cat: "Spark", kr: "Dollyeo chagi", da: "Rundspark", desc: "Hoften drejes helt rundt, vandret underben i træføjeblikket.", fileId: "8_sp1" },
+  { belt: "8kup", cat: "Spark", kr: "Yeop chagi", da: "Sidespark", desc: "Stødende spark sidelæns med fodkanten (balnal) og hælen.", fileId: "8_sp2" },
+  { belt: "8kup", cat: "Fysik/Kamp", kr: "Hanbeon & Hosinsul 8. kup", da: "1-skridtskamp & Dobbelt håndleds-/skuldergreb", desc: "Præcision på vitale punkter og frigørelse med lås.", fileId: "8_fy1" },
+  {
+    belt: "8kup", cat: "Teori", kr: "Teori 8. kup – Tae (Søen), Vitale Punkter & Hanbeon", da: "2. Jang filosofi, Balnal/Injung/Myeongchi og regler i 1-skridtskamp", fileId: "8_te1",
+    desc: `
+      <div class="theory-section">
+        <div class="theory-heading">🌊 Taegeuk Yi (2.) Jang – Tae</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">Tae (태)</span><span class="vocab-da">Søen / Glæde og ungdommelig styrke (18 tællinger)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Filosofi</span><span class="vocab-da">Ydre blødhed og ro som en sø, men indre fasthed og styrke</span></div>
+        </div>
+      </div>
+      <div class="theory-section">
+        <div class="theory-heading">🎯 Vitale punkter (Geupso) & Træfpunkter</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">Injung</span><span class="vocab-da">Punktet lige under næsen / overlæben (mål for Eolgool jireugi)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Myeongchi</span><span class="vocab-da">Solar plexus / hjertekulen (mål for Momtong jireugi)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Teok</span><span class="vocab-da">Hagen / kæben</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Balnal</span><span class="vocab-da">Ydre fodkant / "fodsværdet" (træfpunkt i Yeop chagi)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Dwitchuk</span><span class="vocab-da">Bageste del af hælen (kraftcenter i Yeop chagi og Dwi chagi)</span></div>
+        </div>
+      </div>
+      <div class="theory-section">
+        <div class="theory-heading">⚔️ De 4 nøglepunkter i Hanbeon kyorugi (1-skridtskamp)</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">1. Afstand & Timing</span><span class="vocab-da">Træd til side/ind på det præcise tidspunkt angrebet kommer</span></div>
+          <div class="vocab-row"><span class="vocab-kr">2. Fokus (Siseon)</span><span class="vocab-da">Fasthold øjenkontakt med modstanderen hele vejen</span></div>
+          <div class="vocab-row"><span class="vocab-kr">3. Kontrol</span><span class="vocab-da">Stop modangrebet 2–5 cm før træfpunktet med fuld styrke</span></div>
+          <div class="vocab-row"><span class="vocab-kr">4. Kihap</span><span class="vocab-da">Afslut altid sidste modangreb med et skarpt kampråb</span></div>
+        </div>
+      </div>
+    `
+  },
+
+  // ================= 7. KUP =================
+  { belt: "7kup", cat: "Poomsae", kr: "Taegeuk Sam (3.) Jang", da: "Tredje serie (Ri = Ilden/Solen)", desc: "20 tællinger. Dynamiske skift og dobbeltslag.", fileId: "7_p1" },
+  { belt: "7kup", cat: "Slag", kr: "Dubon momtong jireugi", da: "Dobbelt slag i kropshøjde", desc: "To hurtige knytnæveslag i rap i samme bevægelse.", fileId: "7_sl1" },
+  { belt: "7kup", cat: "Spark", kr: "Naeryeo chagi", da: "Øksespark", desc: "Benet føres højt op og hugges lodret ned mod kraveben/hoved.", fileId: "7_sp1" },
+  { belt: "7kup", cat: "Spark", kr: "Dwi chagi", da: "Bagudspark", desc: "Kig over skulderen, skub direkte bagud med hælen (dwitchuk).", fileId: "7_sp2" },
+  { belt: "7kup", cat: "Fysik/Kamp", kr: "Hanbeon, Hosinsul & Kamp 7. kup", da: "1-skridtskamp m. spark, tøjgreb & let kamp", desc: "Sparring med vest samt frigørelse fra greb i tøj/hals.", fileId: "7_fy1" },
+  {
+    belt: "7kup", cat: "Teori", kr: "Teori 7. kup – Straffelovens § 13 (Nødværge), Ri & Kampord", da: "Grundig gennemgang af nødværgeretten, 3. Jang og dommerkommandoer", fileId: "7_te1",
+    desc: `
+      <div class="theory-section">
+        <div class="theory-heading">⚖️ Straffelovens § 13 – Nødværgeretten (Vigtig til graduering!)</div>
+        <div class="law-box">
+          <b>§ 13, Stk. 1 (Selvforsvar):</b> Handlinger foretaget i nødværge er straffri, for så vidt de har været <b>nødvendige</b> for at modstå eller afværge et <b>påbegyndt eller overhængende uretmæssigt angreb</b>, og ikke åbenbart går ud over, hvad der er forsvarligt under hensyn til angrebets farlighed, angriberens person og det angrebnets betydning.
+        </div>
+        <div class="law-box" style="margin-top:8px;">
+          <b>§ 13, Stk. 2 (Skræk og ophidselse):</b> Overskrider nogen grænserne for lovligt nødværge, bliver han dog straffri, hvis overskridelsen er rimeligt begrundet i den ved angrebet fremkaldte <b>skræk eller ophidselse</b>.
+        </div>
+        <div class="vocab-grid" style="margin-top:8px;">
+          <div class="vocab-row"><span class="vocab-kr">Hvad betyder det for dig?</span><span class="vocab-da">Som Taekwondo-udøver må du kun bruge den mindst mulige magt for at stoppe angrebet (proportionalitet), og du må aldrig fortsætte, når faren er ovre.</span></div>
+        </div>
+      </div>
+      <div class="theory-section">
+        <div class="theory-heading">🔥 Taegeuk Sam (3.) Jang – Ri</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">Ri (리)</span><span class="vocab-da">Ilden og solen (Varme, lidenskab og dynamik – 20 tællinger)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Grønt bælte</span><span class="vocab-da">Planten vokser nu op mod solen og får grønne blade</span></div>
+        </div>
+      </div>
+      <div class="theory-section">
+        <div class="theory-heading">🥋 Kampudstyr & Dommerkommandoer (Kyorugi)</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">Chung / Hong</span><span class="vocab-da">Blå kæmper / Rød kæmper</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Hogu</span><span class="vocab-da">Kampvest (beskyttelsesvest)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Kalyeo</span><span class="vocab-da">Break / Adskil (kæmperne træder et skridt tilbage og afventer)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Kye-sok</span><span class="vocab-da">Fortsæt kampen</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Kye-shi</span><span class="vocab-da">Tidsstop ved skade (op til 1 minut)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Gamjeom</span><span class="vocab-da">Strafpoint (giver 1 point direkte til modstanderen)</span></div>
+        </div>
+      </div>
+    `
+  },
+
+  // ================= 6. KUP =================
+  { belt: "6kup", cat: "Poomsae", kr: "Taegeuk Sa (4.) Jang", da: "Fjerde serie (Jin = Torden)", desc: "20 tællinger. Værdighed, kraft og balance i Yeop chagi.", fileId: "6_p1" },
+  { belt: "6kup", cat: "Slag", kr: "Pyeonsonkkeut seweo tzireugi", da: "Spydhåndsstik med lodret hånd", desc: "Stik med strakte samlede fingre og støttende hånd under albuen.", fileId: "6_sl1" },
+  { belt: "6kup", cat: "Slag", kr: "Deungjumeok eolgool ap chigi", da: "Slag fremad med håndryggen", desc: "Snapslag med de to store knoers bagside mod ansigtet.", fileId: "6_sl2" },
+  { belt: "6kup", cat: "Blokering", kr: "Jebipoom mok chigi", da: "Svaleteknik", desc: "Samtidig høj håndkantsblokering og håndkants-slag mod halsen.", fileId: "6_b1" },
+  { belt: "6kup", cat: "Spark", kr: "Momdollyeo chagi / Dwi hoorigi", da: "Baglæns cirkelspark (360°)", desc: "Rotationsspark hele vejen rundt med hæl eller fodsål.", fileId: "6_sp1" },
+  {
+    belt: "6kup", cat: "Teori", kr: "Teori 6. kup – Jin (Torden), Forbund (WT/Kukkiwon) & Teknikord", da: "4. Jang symbolik, forskellen på WT, Kukkiwon og DTaF", fileId: "6_te1",
+    desc: `
+      <div class="theory-section">
+        <div class="theory-heading">⚡ Taegeuk Sa (4.) Jang – Jin</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">Jin (진)</span><span class="vocab-da">Torden (Frygtløshed, ro under pres og stor kraft – 20 tællinger)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Blåt bælte</span><span class="vocab-da">Symboliserer himlen, som planten nu strækker sig op imod</span></div>
+        </div>
+      </div>
+      <div class="theory-section">
+        <div class="theory-heading">🌍 De 3 vigtigste organisationer i Taekwondo</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">WT (World Taekwondo)</span><span class="vocab-da">Det internationale sportsforbund (grundlagt 1973, før kaldet WTF). Styrer stævneregler og OL-Taekwondo.</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Kukkiwon</span><span class="vocab-da">Verdenshovedkvarteret i Seoul, Sydkorea (grundlagt 1972). Fastlægger pensum, Poomsae og udsteder alle officielle Dan/Poom-certifikater.</span></div>
+          <div class="vocab-row"><span class="vocab-kr">DTaF</span><span class="vocab-da">Dansk Taekwondo Forbund (stiftet 1975 under DIF). Samler de danske klubber.</span></div>
+        </div>
+      </div>
+      <div class="theory-section">
+        <div class="theory-heading">✋ Nye koreanske våben på kroppen (6. kup)</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">Pyeonsonkkeut</span><span class="vocab-da">Flad spydhånd (fingerspidserne holdt stramt samlet)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Tzireugi</span><span class="vocab-da">Stik (modsat jireugi = knytnæveslag og chigi = hug/slag)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Deungjumeok</span><span class="vocab-da">Håndryggen på knyttet næve (de to store knoers bagside)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Jebipoom</span><span class="vocab-da">"Svaleform" (Hansonnal eolgool makki + Sonnal mok chigi samtidig)</span></div>
+        </div>
+      </div>
+    `
+  },
+
+  // ================= 5. KUP =================
+  { belt: "5kup", cat: "Poomsae", kr: "Taegeuk Oh (5.) Jang", da: "Femte serie (Seon = Vinden)", desc: "20 tællinger. Veksler mellem blid vind og voldsom storm.", fileId: "5_p1" },
+  { belt: "5kup", cat: "Stande", kr: "Kkoa seogi", da: "Krydsstand", desc: "Krydsede ben (Ap kkoa seogi / Dwi kkoa seogi).", fileId: "5_s1" },
+  { belt: "5kup", cat: "Slag", kr: "Me jumeok naeryeo chigi", da: "Hammerslag", desc: "Slag oppefra og ned med lillefingersiden af knytnæven.", fileId: "5_sl1" },
+  { belt: "5kup", cat: "Slag", kr: "Palkup dollyeo / pyojeok chigi", da: "Albueslag (cirkulært / mod mål)", desc: "Kraftfuldt albueslag i nærkamp.", fileId: "5_sl2" },
+  { belt: "5kup", cat: "Spark", kr: "Nakeo chagi", da: "Krogspark (Hook kick)", desc: "Benet trækkes som en krog tilbage gennem målet.", fileId: "5_sp1" },
+  {
+    belt: "5kup", cat: "Teori", kr: "Teori 5. kup – WT Kampregler, Pointgivning & Seon (Vinden)", da: "Komplet oversigt over WT point (1–5 point), Gamjeom og 5. Jang", fileId: "5_te1",
+    desc: `
+      <div class="theory-section">
+        <div class="theory-heading">🏆 WT Kampregler & Pointgivning (Kyorugi)</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr"><span class="point-badge">1 Point</span></span><span class="vocab-da">Gyldigt knytnæveslag (Momtong jireugi) mod kampvesten (Hogu)</span></div>
+          <div class="vocab-row"><span class="vocab-kr"><span class="point-badge">2 Point</span></span><span class="vocab-da">Almindeligt spark mod kampvesten (Hogu)</span></div>
+          <div class="vocab-row"><span class="vocab-kr"><span class="point-badge">3 Point</span></span><span class="vocab-da">Almindeligt spark til hovedet (hjelmen)</span></div>
+          <div class="vocab-row"><span class="vocab-kr"><span class="point-badge">4 Point</span></span><span class="vocab-da">Roterende spark (fx Dwi chagi) mod kampvesten</span></div>
+          <div class="vocab-row"><span class="vocab-kr"><span class="point-badge">5 Point</span></span><span class="vocab-da">Roterende spark (fx Momdollyeo chagi) til hovedet</span></div>
+        </div>
+        <div class="law-box" style="margin-top:8px;">
+          <b>Kampsystem & Straf (Gamjeom):</b> Kamp afvikles som <b>Bedst af 3 runder</b> (hver runde á 2 min.). En <i>Gamjeom</i> (straf for fx at falde, gå ud over linjen, gribe eller slå mod ansigtet med hånd) giver <b>1 point til modstanderen</b>. Ved 12 points forskel i en runde (Point Gap) eller 5 Gamjeom i samme runde stoppes runden.
+        </div>
+      </div>
+      <div class="theory-section">
+        <div class="theory-heading">🌬️ Taegeuk Oh (5.) Jang – Seon</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">Seon (선)</span><span class="vocab-da">Vinden (Kan både være en blid brise og en ødelæggende orkan – 20 tællinger)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Me jumeok</span><span class="vocab-da">Hammerknytnæve (undersiden/lillefingersiden af knytnæven)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Palkup</span><span class="vocab-da">Albue (bruges til Palkup dollyeo chigi og Palkup pyojeok chigi)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Pyojeok</span><span class="vocab-da">Målskive (man slår ind i sin egen åbne håndflade som mål)</span></div>
+        </div>
+      </div>
+    `
+  },
+
+  // ================= 4. KUP =================
+  { belt: "4kup", cat: "Poomsae", kr: "Taegeuk Yook (6.) Jang", da: "Sjette serie (Gam = Vandet)", desc: "19 tællinger. Flydende bevægelser og højt Dollyeo chagi.", fileId: "4_p1" },
+  { belt: "4kup", cat: "Blokering", kr: "Hansonnal eolgool biteureo makki", da: "Drejet høj håndkantsblokering", desc: "Udadgående blokering i ansigtshøjde med modsat håndkant.", fileId: "4_b1" },
+  { belt: "4kup", cat: "Blokering", kr: "Batangson momtong makki", da: "Håndrodsblokering", desc: "Indadgående blokering med bunden af håndfladen.", fileId: "4_b2" },
+  { belt: "4kup", cat: "Spark", kr: "Twieo ap chagi / Twieo yeop chagi", da: "Hoppende front- og sidespark", desc: "Eksplosive spark udført i luften.", fileId: "4_sp1" },
+  {
+    belt: "4kup", cat: "Teori", kr: "Teori 4. kup – Gam (Vandet), Rødt Bælte & Håndteknikker", da: "6. Jang filosofi, hvorfor rødt bælte betyder advarsel, og Batangson", fileId: "4_te1",
+    desc: `
+      <div class="theory-section">
+        <div class="theory-heading">💧 Taegeuk Yook (6.) Jang – Gam</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">Gam (감)</span><span class="vocab-da">Vandet (Flydende, tilpasningsdygtigt, men kan gennembryde sten – 19 tællinger)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Rødt bælte</span><span class="vocab-da">Symboliserer fare og advarsel: Udøveren behersker farlige teknikker, men mangler endnu den fulde mentale kontrol (sort bælte)</span></div>
+        </div>
+      </div>
+      <div class="theory-section">
+        <div class="theory-heading">🖐️ Nye begreber på 4. kup</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">Batangson</span><span class="vocab-da">Håndroden (nederste tykke del af håndfladen)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Biteureo</span><span class="vocab-da">Vredet / drejet (hoften og kroppen vrides modsat i blokeringen)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Twieo</span><span class="vocab-da">Hoppende / i luften (fx Twieo ap chagi)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Keumgang makki</span><span class="vocab-da">"Diamantblokering" (samtidig Eolgool makki med den ene arm og Arae makki med den anden)</span></div>
+        </div>
+      </div>
+    `
+  },
+
+  // ================= 3. KUP =================
+  { belt: "3kup", cat: "Poomsae", kr: "Taegeuk Chil (7.) Jang", da: "Syvende serie (Gan = Bjerget)", desc: "25 tællinger. Ro og tyngde kombineret med hurtige teknikker.", fileId: "3_p1" },
+  { belt: "3kup", cat: "Stande", kr: "Beom seogi", da: "Tigerstand", desc: "Kort dyb stand med 90% vægt på bagerste ben, forreste hæl løftet.", fileId: "3_s1" },
+  { belt: "3kup", cat: "Blokering", kr: "Gawi makki & Momtong hechyo makki", da: "Sakseblokering & Dobbelt adskillende blokering", desc: "Samtidig Arae makki og Momtong bakat makki.", fileId: "3_b1" },
+  { belt: "3kup", cat: "Slag", kr: "Mureup chigi & Du jumeok jecho jireugi", da: "Knæstød & Dobbelt opadgående stød", desc: "Knæstød samt dobbelt uppercut mod solar plexus/ribben.", fileId: "3_sl1" },
+  {
+    belt: "3kup", cat: "Teori", kr: "Teori 3. kup – Gan (Bjerget), Tigerstand & Tekniknavne", da: "7. Jang filosofi og oversættelse af alle specialteknikker", fileId: "3_te1",
+    desc: `
+      <div class="theory-section">
+        <div class="theory-heading">⛰️ Taegeuk Chil (7.) Jang – Gan</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">Gan (간)</span><span class="vocab-da">Bjerget (Majestætisk ro, stabilitet og det at vide, hvornår man skal bevæge sig og hvornår man skal stå urokkeligt fast – 25 tællinger)</span></div>
+        </div>
+      </div>
+      <div class="theory-section">
+        <div class="theory-heading">🐯 Koreanske udtryk i 7. Jang oversat ord for ord</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">Beom seogi</span><span class="vocab-da">Tigerstand (90% vægt bagtil, klar til hurtigt spring/spark med forreste ben)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Sonnal arae makki</span><span class="vocab-da">Lav dobbelt håndkantsblokering</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Bo jumeok</span><span class="vocab-da">"Indpakket knytnæve" (venstre åbne hånd omslutter højre knytnæve foran hagen – forener Um og Yang)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Gawi makki</span><span class="vocab-da">Sakseblokering (Arae makki + Momtong bakat makki på samme tid)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Mureup chigi</span><span class="vocab-da">Knæstød (Mureup = knæ)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Du jumeok jecho jireugi</span><span class="vocab-da">Dobbelt opadvendt knytnævestød mod nedre ribben/solar plexus</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Eotgeoreo arae makki</span><span class="vocab-da">Lav krydsblokering med knyttede hænder</span></div>
+        </div>
+      </div>
+    `
+  },
+
+  // ================= 2. KUP =================
+  { belt: "2kup", cat: "Poomsae", kr: "Taegeuk Pal (8.) Jang", da: "Ottende serie (Gon = Jorden)", desc: "27 tællinger. Sidste kup-serie inden sort bælte.", fileId: "2_p1" },
+  { belt: "2kup", cat: "Spark", kr: "Dubal dangseong ap chagi", da: "Dobbelt flyvende frontspark", desc: "To hurtige frontspark i luften med kihap på det sidste.", fileId: "2_sp1" },
+  { belt: "2kup", cat: "Blokering", kr: "Oe santeul makki & Godureo makki", da: "Enkelt bjergblokering & Støttet blokering", desc: "Samtidig lav og høj blokering samt støttede blokeringer.", fileId: "2_b1" },
+  { belt: "2kup", cat: "Slag", kr: "Dangkyo teok jireugi", da: "Træk-ind og uppercut mod hagen", desc: "Fasthold modstanderen med forreste hånd og stød mod hagen.", fileId: "2_sl1" },
+  {
+    belt: "2kup", cat: "Teori", kr: "Teori 2. kup – Gon (Jorden), Kyokpa & 8. Jang Teknikker", da: "8. Jang filosofi, fysiske principper i gennembrydning og ordliste", fileId: "2_te1",
+    desc: `
+      <div class="theory-section">
+        <div class="theory-heading">🌍 Taegeuk Pal (8.) Jang – Gon</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">Gon (곤)</span><span class="vocab-da">Jorden (Um / det modtagende princip, hvorfra alt vokser og modnes – 27 tællinger, sidste serie i kup-systemet)</span></div>
+        </div>
+      </div>
+      <div class="theory-section">
+        <div class="theory-heading">🧱 Kyokpa – Gennembrydningsprincipper</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">Kyokpa</span><span class="vocab-da">Gennembrydningsteknik (test af mental styrke, præcision og fart)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">1. Lille træfflade</span><span class="vocab-da">Saml al kraft på ét lille punkt (knoer, fodkant, hæl eller håndkant)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">2. Maksimal hastighed</span><span class="vocab-da">Fart giver eksponentielt mere kraft end ren muskelmasse</span></div>
+          <div class="vocab-row"><span class="vocab-kr">3. Fokus bag målet</span><span class="vocab-da">Sigt altid 5–10 cm <i>igennem</i> brættet – aldrig kun til overfladen</span></div>
+        </div>
+      </div>
+      <div class="theory-section">
+        <div class="theory-heading">📖 Ord fra 8. Jang</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">Godureo makki</span><span class="vocab-da">Støttet blokering (den bagerste hånd støtter blokeringsarmen ved albuen/underarmen)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Oe santeul makki</span><span class="vocab-da">Enkelt bjergblokering (Arae makki fortil + Momtong bakat makki i kropshøjde)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Dangkyo teok jireugi</span><span class="vocab-da">Træk modstanderen ind (dangkyo) og stød mod hagen (teok)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Dubal dangseong</span><span class="vocab-da">To-fods / dobbelt hoppende spark i luften</span></div>
+        </div>
+      </div>
+    `
+  },
+
+  // ================= 1. KUP =================
+  { belt: "1kup", cat: "Poomsae", kr: "Taegeuk 1–8 Jang (Repetition)", da: "Fuld beherskelse af alle 8 kup-serier", desc: "Sikker udførelse af alle Taegeuk-serier før Dan-graduering.", fileId: "1_p1" },
+  { belt: "1kup", cat: "Spark", kr: "Twieo dwi chagi / Twieo momdollyeo chagi", da: "Hoppende bagud- og 360° spark", desc: "Roterende hopspark med fuld kontrol.", fileId: "1_sp1" },
+  { belt: "1kup", cat: "Spark", kr: "Modem bal chagi / Geodeup chagi", da: "Samlet-fods hopspark & Gentagne spark", desc: "Avancerede sparkekombinationer.", fileId: "1_sp2" },
+  {
+    belt: "1kup", cat: "Teori", kr: "Teori 1. kup – De 8 Trigrammer (Palgwe), Um/Yang & Poomsae-fokus", da: "Samlet oversigt over Taegeuk 1–8 Jang samt Jase, Siseon og Kihap", fileId: "1_te1",
+    desc: `
+      <div class="theory-section">
+        <div class="theory-heading">☯️ Samlet oversigt: De 8 Taegeuk-serier (Palgwe)</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">1. Jang – Keon</span><span class="vocab-da">Himmelen / Lyset (9. kup · 18 tællinger)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">2. Jang – Tae</span><span class="vocab-da">Søen / Glæde (8. kup · 18 tællinger)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">3. Jang – Ri</span><span class="vocab-da">Ilden / Solen (7. kup · 20 tællinger)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">4. Jang – Jin</span><span class="vocab-da">Torden (6. kup · 20 tællinger)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">5. Jang – Seon</span><span class="vocab-da">Vinden (5. kup · 20 tællinger)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">6. Jang – Gam</span><span class="vocab-da">Vandet (4. kup · 19 tællinger)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">7. Jang – Gan</span><span class="vocab-da">Bjerget (3. kup · 25 tællinger)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">8. Jang – Gon</span><span class="vocab-da">Jorden (2. kup · 27 tællinger)</span></div>
+        </div>
+      </div>
+      <div class="theory-section">
+        <div class="theory-heading">🧘 Bedømmelsespunkter i Poomsae</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">Taegeuk (Um & Yang)</span><span class="vocab-da">Balancen mellem modsætninger (Rød = Yang/Himmel, Blå = Um/Jord)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Jase</span><span class="vocab-da">Korrekt kropsholdning, tyngdepunkt og præcise stande</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Siseon</span><span class="vocab-da">Blikretning (øjnene ser altid derhen, hvor næste teknik udføres)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Wan-geup / Him-ui gang-yak</span><span class="vocab-da">Rytme (hurtigt/langsomt) samt skift mellem afspænding og eksplosiv kraft</span></div>
+        </div>
+      </div>
+    `
+  },
+
+  // ================= 1. DAN =================
+  { belt: "1dan", cat: "Poomsae", kr: "Poomsae Koryo", da: "Sortbælte-serie til 1. dan (Seonbae)", desc: "30 tællinger. Symboliserer en stærk og retfærdig krigerånd.", fileId: "dan1_p1" },
+  { belt: "1dan", cat: "Stande", kr: "Tongmilgi junbi seogi", da: "Koryo klarstand", desc: "Hænderne føres med åbne håndflader frem i bryst-/ansigtshøjde.", fileId: "dan1_s1" },
+  { belt: "1dan", cat: "Slag", kr: "Khaljebi mok chigi & Mureup kkeokgi", da: "Buehåndsslag mod hals & Knæbrydning", desc: "Signaturteknikker fra Poomsae Koryo.", fileId: "dan1_sl1" },
+  { belt: "1dan", cat: "Spark", kr: "Geodeup yeop chagi", da: "Dobbelt sidespark (lavt + højt)", desc: "Lavt sidespark mod knæ efterfulgt direkte af højt sidespark.", fileId: "dan1_sp1" },
+  {
+    belt: "1dan", cat: "Teori", kr: "Teori 1. dan – Poomsae Koryo, Seonbae & Sortbælte-filosofi", da: "Historien bag Koryo, Seonbae-ånden og specialteknikker", fileId: "dan1_te1",
+    desc: `
+      <div class="theory-section">
+        <div class="theory-heading">⚔️ Poomsae Koryo & Seonbae-ånden</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">Koryo (고려)</span><span class="vocab-da">Navnet på det gamle koreanske dynasti (918–1392), der har givet navn til landet "Korea" – 30 tællinger.</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Seonbae (선배)</span><span class="vocab-da">En lærd kriger med urokkelig kampånd, høj moral og retfærdighedssans</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Diagram (Jang-linje)</span><span class="vocab-da">Gå-linjen danner det kinesiske tegn <b>士 (Sa)</b>, som betyder lærd/kriger</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Sort bælte</span><span class="vocab-da">Samler alle farver i sig. Markerer ikke afslutningen, men den virkelige begyndelse som udøver og forbillede i dojangen</span></div>
+        </div>
+      </div>
+      <div class="theory-section">
+        <div class="theory-heading">🥋 Teknikudtryk i Koryo</div>
+        <div class="vocab-grid">
+          <div class="vocab-row"><span class="vocab-kr">Tongmilgi junbi seogi</span><span class="vocab-da">Klarstand hvor hænderne danner en åben cirkel ud for pande/øvre mave (samler Ki-energi)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Khaljebi (Agwison)</span><span class="vocab-da">Buehånd (buen mellem tommel- og pegefinger brugt mod strube/hals)</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Mureup kkeokgi</span><span class="vocab-da">Lav blokering/slag mod modstanderens knæled for at bryde balancen</span></div>
+          <div class="vocab-row"><span class="vocab-kr">Geodeup yeop chagi</span><span class="vocab-da">Gentaget sidespark med samme ben (først mod knæ, derefter højt mod krop/hoved)</span></div>
+        </div>
+      </div>
+    `
+  }
+];
+
+const THEORY_QUIZ_ITEMS = [
+  { belt: "10kup", cat: "Teori", kr: "Dojang", da: "Træningssal (Stedet hvor man finder vejen)" },
+  { belt: "10kup", cat: "Teori", kr: "Dobok", da: "Taekwondo-træningsdragt" },
+  { belt: "10kup", cat: "Teori", kr: "Arae / Momtong / Eolgool", da: "Lav sektion / Midtersektion / Høj sektion" },
+  { belt: "10kup", cat: "Teori", kr: "Charyeot & Kyeongnye", da: "Ret (giv agt) & Buk (hils)" },
+  { belt: "9kup",  cat: "Teori", kr: "Apchuk & Baldeung", da: "Fodballen & Vristen" },
+  { belt: "9kup",  cat: "Teori", kr: "Keon (Symbol i 1. Jang)", da: "Himmelen og lyset" },
+  { belt: "9kup",  cat: "Teori", kr: "Poom-grad", da: "Sortbæltegrad for udøvere under 15 år" },
+  { belt: "8kup",  cat: "Teori", kr: "Injung & Myeongchi", da: "Overlæbe (under næsen) & Solar plexus" },
+  { belt: "8kup",  cat: "Teori", kr: "Balnal", da: "Ydre fodkant (fodsværdet)" },
+  { belt: "8kup",  cat: "Teori", kr: "Tae (Symbol i 2. Jang)", da: "Søen / Glæde (indre fasthed, ydre blødhed)" },
+  { belt: "7kup",  cat: "Teori", kr: "Straffelovens § 13", da: "Nødværgeretten (lovligt selvforsvar)" },
+  { belt: "7kup",  cat: "Teori", kr: "Gamjeom", da: "Strafpoint i kamp (giver 1 point til modstanderen)" },
+  { belt: "7kup",  cat: "Teori", kr: "Ri (Symbol i 3. Jang)", da: "Ilden og solen" },
+  { belt: "6kup",  cat: "Teori", kr: "Kukkiwon", da: "Verdenshovedkvarteret i Seoul for Poomsae og Dan-certifikater" },
+  { belt: "6kup",  cat: "Teori", kr: "Jin (Symbol i 4. Jang)", da: "Torden (ro og frygtløshed)" },
+  { belt: "5kup",  cat: "Teori", kr: "Roterende spark til hovedet i WT-kamp", da: "Giver 5 point" },
+  { belt: "5kup",  cat: "Teori", kr: "Seon (Symbol i 5. Jang)", da: "Vinden" },
+  { belt: "4kup",  cat: "Teori", kr: "Gam (Symbol i 6. Jang)", da: "Vandet" },
+  { belt: "4kup",  cat: "Teori", kr: "Batangson", da: "Håndroden (bunden af håndfladen)" },
+  { belt: "3kup",  cat: "Teori", kr: "Gan (Symbol i 7. Jang)", da: "Bjerget (ro og urokkelig tyngde)" },
+  { belt: "3kup",  cat: "Teori", kr: "Bo jumeok", da: "Indpakket knytnæve (hånd omkring knytnæve foran hagen)" },
+  { belt: "2kup",  cat: "Teori", kr: "Gon (Symbol i 8. Jang)", da: "Jorden" },
+  { belt: "2kup",  cat: "Teori", kr: "Kyokpa", da: "Gennembrydningsteknik" },
+  { belt: "1kup",  cat: "Teori", kr: "Siseon & Jase", da: "Blikretning & Kropsholdning" },
+  { belt: "1dan",  cat: "Teori", kr: "Seonbae (Symbol i Koryo)", da: "Lærd kriger med stærk moral og krigerånd" }
+];
+
+// ============================================================================
+// 4. EGNE NOTER (Hent, Gem, Redigér, Slet)
+// ============================================================================
+function getCustomItems() {
+  const raw = safeStorage.getItem("hvalsoe_custom_v8");
+  if (!raw) return [];
+  try { return JSON.parse(raw); } catch (e) { return []; }
+}
+
+function saveCustomItem(beltId, kr, da, cat, desc) {
+  const items = getCustomItems();
+  items.push({
+    belt: beltId,
+    cat: cat || "Egen note",
+    kr: kr,
+    da: da,
+    desc: desc || "Tilføjet af bruger.",
+    fileId: "custom_" + Date.now(),
+    isCustom: true
+  });
+  safeStorage.setItem("hvalsoe_custom_v8", JSON.stringify(items));
+  renderBelts();
+  renderPensumCatalog();
+}
+
+function updateCustomItem(fileId, beltId) {
+  const kr = document.getElementById("edit-kr-" + fileId).value.trim();
+  const da = document.getElementById("edit-da-" + fileId).value.trim();
+  const desc = document.getElementById("edit-desc-" + fileId).value.trim();
+  if (!kr || !da) { alert("Udfyld venligst både navn og dansk betydning."); return; }
+
+  const items = getCustomItems();
+  const idx = items.findIndex(i => i.fileId === fileId);
+  if (idx !== -1) {
+    items[idx].kr = kr;
+    items[idx].da = da;
+    items[idx].desc = desc || "Tilføjet af bruger.";
+    safeStorage.setItem("hvalsoe_custom_v8", JSON.stringify(items));
+    renderBelts();
+    renderPensumCatalog();
+    const card = document.getElementById("belt-card-" + beltId);
+    if (card) card.classList.add("open");
+  }
+}
+
+function deleteCustomItem(fileId, beltId) {
+  if (!confirm("Vil du slette denne egen-note permanent?")) return;
+  const items = getCustomItems().filter(i => i.fileId !== fileId);
+  safeStorage.setItem("hvalsoe_custom_v8", JSON.stringify(items));
+  renderBelts();
+  renderPensumCatalog();
+  const card = document.getElementById("belt-card-" + beltId);
+  if (card) card.classList.add("open");
+}
+
+function escapeAttr(str) {
+  return String(str || "").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+// ============================================================================
+// 5. BYG TEKNIKKORT + EGNE MEDIER + SLOW-MOTION + ZOOM
+// ============================================================================
+function createTechCardHTML(item) {
+  const isTeori = item.cat === "Teori";
+  const isCustom = !!item.isCustom;
+  const tagClass = isTeori ? "teori-tag" : (isCustom ? "custom-tag" : "");
+
+  const customControls = isCustom ? `
+    <div class="custom-note-actions">
+      <button class="btn-note-edit" onclick="document.getElementById('edit-form-${item.fileId}').classList.toggle('open')">✏️ Redigér note</button>
+      <button class="btn-note-del" onclick="deleteCustomItem('${item.fileId}', '${item.belt}')">🗑️ Slet note</button>
+    </div>
+    <div class="inline-edit-form" id="edit-form-${item.fileId}">
+      <input type="text" class="input-field" id="edit-kr-${item.fileId}" value="${escapeAttr(item.kr)}" placeholder="Koreansk navn / Overskrift">
+      <input type="text" class="input-field" id="edit-da-${item.fileId}" value="${escapeAttr(item.da)}" placeholder="Dansk betydning">
+      <input type="text" class="input-field" id="edit-desc-${item.fileId}" value="${escapeAttr(item.desc)}" placeholder="Beskrivelse eller træningsnote">
+      <button class="btn-save" onclick="updateCustomItem('${item.fileId}', '${item.belt}')">Gem ændringer</button>
+    </div>
+  ` : "";
+
+  const clubMediaBtns = !isCustom ? `
+    <button class="btn-media" onclick="loadClubMedia('${item.fileId}', 'img', this)">📸 Klub-billede</button>
+    <button class="btn-media" onclick="loadClubMedia('${item.fileId}', 'vid', this)">🎬 Klub-video</button>
+  ` : "";
+
+  return `
+    <div class="tech-card ${isTeori ? 'teori-card open' : ''}" data-tech-id="${item.fileId}">
+      <div class="tech-header" onclick="toggleTechCard(this, '${item.fileId}')">
+        <div>
+          <div class="tech-kr">${item.kr}</div>
+          <div class="tech-da">${item.da}</div>
+        </div>
+        <span class="tag ${tagClass}">${item.cat}</span>
+      </div>
+      <div class="tech-details">
+        <div>${item.desc}</div>
+        ${!isCustom ? `<div class="tech-id-badge">ID: ${item.fileId}.jpg / .mp4</div>` : ""}
+        <div class="media-actions">
+          ${clubMediaBtns}
+          <button class="btn-media user-upload" onclick="triggerUserMediaUpload('${item.fileId}')">📷 Tilføj eget billede / video</button>
+        </div>
+        <div class="media-preview"></div>
+        <div class="user-media-gallery" data-gallery-for="${item.fileId}"></div>
+        ${customControls}
+      </div>
+    </div>
+  `;
+}
+
+function toggleTechCard(headerEl, fileId) {
+  const card = headerEl.parentElement;
+  const isNowOpen = card.classList.toggle("open");
+  if (isNowOpen) {
+    renderUserMediaForTech(fileId);
+  }
+}
+
+// Hent klubbens eget billede eller video fra GitHub / media-mappe
+function loadClubMedia(fileId, type, btn) {
+  const container = btn.parentElement.nextElementSibling;
+  container.style.display = "block";
+  if (type === "img") {
+    const url = SKY_MEDIA_PATH + fileId + ".jpg";
+    container.innerHTML = `<img src="${url}" alt="${fileId}" class="zoomable-img" onclick="openLightbox(this.src)" onerror="this.outerHTML='<div style=\\'color:#fca5a5;font-size:0.8rem;margin-top:6px;\\'>⚠️ Klub-billedet (<b>${fileId}.jpg</b>) ligger ikke i mappen/skyen endnu.</div>'">`;
+  } else {
+    const url = SKY_MEDIA_PATH + fileId + ".mp4";
+    container.innerHTML = `
+      <div class="video-wrap">
+        <video src="${url}" controls playsinline onerror="this.parentElement.outerHTML='<div style=\\'color:#fca5a5;font-size:0.8rem;margin-top:6px;\\'>⚠️ Klub-videoen (<b>${fileId}.mp4</b>) ligger ikke i mappen/skyen endnu.</div>'"></video>
+        <button class="btn-slowmo" onclick="toggleSlowMo(this)">🐢 Slow-motion: FRA (1.0x)</button>
+      </div>
+    `;
+  }
+}
+
+// Slow-motion skifter (1.0x <-> 0.5x)
+function toggleSlowMo(btn) {
+  const video = btn.parentElement.querySelector("video");
+  if (!video) return;
+  if (video.playbackRate === 1.0) {
+    video.playbackRate = 0.5;
+    btn.classList.add("active");
+    btn.textContent = "🐢 Slow-motion: TIL (0.5x)";
+  } else {
+    video.playbackRate = 1.0;
+    btn.classList.remove("active");
+    btn.textContent = "🐢 Slow-motion: FRA (1.0x)";
+  }
+}
+
+// Fuldskærms-zoom (Lightbox)
+function openLightbox(src) {
+  document.getElementById("lightbox-img").src = src;
+  document.getElementById("img-lightbox").classList.add("open");
+}
+function closeLightbox() {
+  document.getElementById("img-lightbox").classList.remove("open");
+}
+
+// Upload af udøverens egne billeder/videoer til IndexedDB
+let activeUploadTechId = null;
+function triggerUserMediaUpload(techId) {
+  activeUploadTechId = techId;
+  const input = document.getElementById("hidden-media-input");
+  input.value = "";
+  input.click();
+}
+
+async function handleUserMediaSelected(event) {
+  const file = event.target.files[0];
+  if (!file || !activeUploadTechId) return;
+  try {
+    await UserMediaDB.add(activeUploadTechId, file);
+    await renderUserMediaForTech(activeUploadTechId);
+  } catch (err) {
+    alert("Kunne ikke gemme filen lokalt på enheden: " + err);
+  }
+}
+
+async function renderUserMediaForTech(techId) {
+  const galleries = document.querySelectorAll(`[data-gallery-for="${techId}"]`);
+  if (!galleries.length) return;
+  const items = await UserMediaDB.getByTech(techId);
+
+  galleries.forEach(gallery => {
+    if (items.length === 0) {
+      gallery.innerHTML = "";
+      return;
+    }
+    gallery.innerHTML = items.map(m => {
+      const objUrl = URL.createObjectURL(m.blob);
+      if (m.type === "video") {
+        return `
+          <div class="user-media-item">
+            <div class="user-media-bar">
+              <span class="user-media-label">🎬 Min video (gemt lokalt)</span>
+              <button class="btn-del-media" onclick="deleteUserMedia(${m.id}, '${techId}')">🗑️ Slet</button>
+            </div>
+            <div class="video-wrap">
+              <video src="${objUrl}" controls playsinline></video>
+              <button class="btn-slowmo" onclick="toggleSlowMo(this)">🐢 Slow-motion: FRA (1.0x)</button>
+            </div>
+          </div>
+        `;
+      } else {
+        return `
+          <div class="user-media-item">
+            <div class="user-media-bar">
+              <span class="user-media-label">📸 Mit billede (tryk for zoom)</span>
+              <button class="btn-del-media" onclick="deleteUserMedia(${m.id}, '${techId}')">🗑️ Slet</button>
+            </div>
+            <img src="${objUrl}" alt="Eget billede" class="zoomable-img" onclick="openLightbox(this.src)">
+          </div>
+        `;
+      }
+    }).join("");
+  });
+}
+
+async function deleteUserMedia(id, techId) {
+  if (!confirm("Vil du slette dit billede/din video fra telefonen?")) return;
+  await UserMediaDB.remove(id);
+  await renderUserMediaForTech(techId);
+}
+
+// ============================================================================
+// 6. RENDER BÆLTEOVERSIGT & PENSUM
+// ============================================================================
+function getBeltIndicatorHTML(b) {
+  let snipsHTML = "";
+  if (b.snip && b.snipCount >= 1) snipsHTML += `<span class="belt-snip" style="background:${b.snip}"></span>`;
+  if (b.snip && b.snipCount >= 2) snipsHTML += `<span class="belt-snip-2" style="background:${b.snip}"></span>`;
+  if (b.snip && b.snipCount >= 3) snipsHTML += `<span class="belt-snip-3" style="background:${b.snip}"></span>`;
+  return `<div class="belt-indicator" style="background:${b.bg}">${snipsHTML}</div>`;
+}
+
+function renderBelts() {
+  const container = document.getElementById("belts-container");
+  const allItems = [...CURRICULUM, ...getCustomItems()];
+
+  container.innerHTML = BELTS.map(b => {
+    const beltItems = allItems.filter(i => i.belt === b.id);
+    return `
+      <div class="belt-card" id="belt-card-${b.id}">
+        <div class="belt-header" onclick="this.parentElement.classList.toggle('open')">
+          <div class="belt-left">
+            ${getBeltIndicatorHTML(b)}
+            <div>
+              <div class="belt-title">${b.title}</div>
+              <div class="belt-desc">${b.desc}</div>
+            </div>
+          </div>
+          <span class="belt-count">${beltItems.length} emner ▼</span>
+        </div>
+        <div class="belt-body">
+          ${beltItems.map(item => createTechCardHTML(item)).join("")}
+          
+          <div class="custom-box">
+            <button class="btn-add-custom" onclick="this.nextElementSibling.classList.toggle('open')">➕ Tilføj egen teknik / note til ${b.title}</button>
+            <div class="custom-form">
+              <input type="text" class="input-field" placeholder="Koreansk navn / Overskrift (fx Ap chagi)" id="kr-${b.id}">
+              <input type="text" class="input-field" placeholder="Dansk betydning (fx Frontspark)" id="da-${b.id}">
+              <input type="text" class="input-field" placeholder="Beskrivelse eller træningsnote..." id="desc-${b.id}">
+              <button class="btn-save" onclick="submitCustom('${b.id}')">Gem på ${b.title}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function submitCustom(beltId) {
+  const kr = document.getElementById("kr-" + beltId).value.trim();
+  const da = document.getElementById("da-" + beltId).value.trim();
+  const desc = document.getElementById("desc-" + beltId).value.trim();
+  if (!kr || !da) { alert("Udfyld venligst både navn og dansk betydning."); return; }
+  saveCustomItem(beltId, kr, da, "Egen note", desc);
+  document.getElementById("belt-card-" + beltId).classList.add("open");
+}
+
+let activeCategory = "Alle";
+function setCatFilter(cat, btn) {
+  activeCategory = cat;
+  document.querySelectorAll("#category-filters .filter-chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  renderPensumCatalog();
+}
+
+function renderPensumCatalog() {
+  const query = (document.getElementById("pensum-search").value || "").toLowerCase().trim();
+  const allItems = [...CURRICULUM, ...getCustomItems()];
+  const filtered = allItems.filter(item => {
+    const matchCat = activeCategory === "Alle" || item.cat === activeCategory;
+    const matchQ = !query ||
+      item.kr.toLowerCase().includes(query) ||
+      item.da.toLowerCase().includes(query) ||
+      item.desc.toLowerCase().includes(query);
+    return matchCat && matchQ;
+  });
+
+  const container = document.getElementById("catalog-container");
+  if (filtered.length === 0) {
+    container.innerHTML = `<div style="color:var(--muted); padding:16px; text-align:center;">Ingen emner matchede din søgning.</div>`;
+    return;
+  }
+  container.innerHTML = filtered.map(item => createTechCardHTML(item)).join("");
+}
+
+// ============================================================================
+// 7. QUIZ MED SKRÆDDERSYET BÆLTEVÆLGER & TILVALG AF TIDLIGERE KUP
+// ============================================================================
+let quizCorrect = 0;
+let quizTotal = 0;
+let selectedQuizBelt = "4kup";
+let includedPreviousBelts = new Set(["10kup", "9kup", "8kup", "7kup", "6kup", "5kup"]);
+
+function renderQuizPickerDropdown() {
+  const dropdown = document.getElementById("quiz-picker-dropdown");
+  const allOptionHTML = `
+    <div class="picker-option ${selectedQuizBelt === 'all' ? 'selected' : ''}" onclick="selectQuizBelt('all')">
+      <div class="belt-left">
+        <div class="belt-indicator" style="background:linear-gradient(90deg, #fff, #facc15, #ef4444, #111827)"></div>
+        <div>
+          <div class="belt-title">Alle bæltegrader</div>
+          <div class="belt-desc">10. kup til 1. dan samlet</div>
+        </div>
+      </div>
+      <span class="belt-count">Alle</span>
+    </div>
+  `;
+
+  const beltOptionsHTML = BELTS.map(b => `
+    <div class="picker-option ${selectedQuizBelt === b.id ? 'selected' : ''}" onclick="selectQuizBelt('${b.id}')">
+      <div class="belt-left">
+        ${getBeltIndicatorHTML(b)}
+        <div>
+          <div class="belt-title">${b.title}</div>
+          <div class="belt-desc">${b.desc}</div>
+        </div>
+      </div>
+      <span class="belt-count">Vælg</span>
+    </div>
+  `).join("");
+
+  dropdown.innerHTML = allOptionHTML + beltOptionsHTML;
+}
+
+function toggleQuizDropdown() {
+  document.getElementById("quiz-picker-dropdown").classList.toggle("open");
+}
+
+function updateSelectedBeltHeader() {
+  const selectedArea = document.getElementById("quiz-picker-selected");
+  if (selectedQuizBelt === "all") {
+    selectedArea.innerHTML = `
+      <div class="belt-indicator" style="background:linear-gradient(90deg, #fff, #facc15, #ef4444, #111827)"></div>
+      <div>
+        <div class="belt-title">Alle bæltegrader</div>
+        <div class="belt-desc">10. kup til 1. dan samlet</div>
+      </div>
+    `;
+  } else {
+    const b = BELTS.find(x => x.id === selectedQuizBelt);
+    selectedArea.innerHTML = `
+      ${getBeltIndicatorHTML(b)}
+      <div>
+        <div class="belt-title">${b.title}</div>
+        <div class="belt-desc">${b.desc}</div>
+      </div>
+    `;
+  }
+}
+
+function selectQuizBelt(beltId) {
+  selectedQuizBelt = beltId;
+  includedPreviousBelts.clear();
+  document.getElementById("quiz-picker-dropdown").classList.remove("open");
+
+  updateSelectedBeltHeader();
+  renderQuizPickerDropdown();
+  renderPreviousBeltsSelector();
+  resetQuizScore();
+  nextQuizQuestion();
+}
+
+function renderPreviousBeltsSelector() {
+  const panel = document.getElementById("prev-belts-panel");
+  const grid = document.getElementById("prev-belts-grid");
+  const toggleBtn = document.getElementById("btn-toggle-all-prev");
+
+  if (selectedQuizBelt === "all") {
+    panel.classList.remove("visible");
+    return;
+  }
+
+  const currentBeltObj = BELTS.find(b => b.id === selectedQuizBelt);
+  const previousBelts = BELTS.filter(b => b.order < currentBeltObj.order);
+
+  if (previousBelts.length === 0) {
+    panel.classList.remove("visible");
+    return;
+  }
+
+  panel.classList.add("visible");
+  const allSelected = previousBelts.every(b => includedPreviousBelts.has(b.id));
+  toggleBtn.textContent = allSelected
+    ? "Fravælg alle tidligere"
+    : `Vælg alle tidligere (10. kup – ${previousBelts[previousBelts.length - 1].title})`;
+
+  grid.innerHTML = previousBelts.map(b => {
+    const isAct = includedPreviousBelts.has(b.id);
+    return `
+      <button class="prev-belt-chip ${isAct ? 'active' : ''}" onclick="toggleSinglePreviousBelt('${b.id}')">
+        <span class="mini-belt-dot" style="background:${b.bg}"></span>
+        <span>${isAct ? '✓' : '+'} ${b.title}</span>
+      </button>
+    `;
+  }).join("");
+}
+
+function toggleSinglePreviousBelt(beltId) {
+  if (includedPreviousBelts.has(beltId)) {
+    includedPreviousBelts.delete(beltId);
+  } else {
+    includedPreviousBelts.add(beltId);
+  }
+  renderPreviousBeltsSelector();
+  nextQuizQuestion();
+}
+
+function toggleAllPreviousBelts() {
+  const currentBeltObj = BELTS.find(b => b.id === selectedQuizBelt);
+  if (!currentBeltObj) return;
+  const previousBelts = BELTS.filter(b => b.order < currentBeltObj.order);
+  const allSelected = previousBelts.every(b => includedPreviousBelts.has(b.id));
+
+  if (allSelected) {
+    includedPreviousBelts.clear();
+  } else {
+    previousBelts.forEach(b => includedPreviousBelts.add(b.id));
+  }
+  renderPreviousBeltsSelector();
+  nextQuizQuestion();
+}
+
+function resetQuizScore() {
+  quizCorrect = 0;
+  quizTotal = 0;
+  document.getElementById("quiz-score").textContent = `Rigtige: 0 / 0`;
+}
+
+function nextQuizQuestion() {
+  const techItems = [...CURRICULUM, ...getCustomItems()].filter(i => i.cat !== "Teori");
+  const fullPool = [...techItems, ...THEORY_QUIZ_ITEMS];
+
+  let activePool = fullPool;
+  if (selectedQuizBelt !== "all") {
+    const allowedBelts = new Set([selectedQuizBelt, ...includedPreviousBelts]);
+    activePool = fullPool.filter(i => allowedBelts.has(i.belt));
+  }
+
+  const pool = activePool.length > 0 ? activePool : fullPool;
+  const correctItem = pool[Math.floor(Math.random() * pool.length)];
+
+  let wrongPool = pool.filter(i => i.kr !== correctItem.kr && i.da !== correctItem.da);
+  if (wrongPool.length < 3) {
+    const extra = fullPool.filter(i => i.kr !== correctItem.kr && i.da !== correctItem.da && !wrongPool.includes(i));
+    wrongPool = [...wrongPool, ...extra];
+  }
+
+  const distractors = wrongPool.sort(() => 0.5 - Math.random()).slice(0, 3);
+  const options = [correctItem, ...distractors].sort(() => 0.5 - Math.random());
+
+  const beltInfo = BELTS.find(b => b.id === correctItem.belt);
+  document.getElementById("quiz-current-belt-tag").textContent = beltInfo ? `${beltInfo.title} · ${correctItem.cat}` : correctItem.cat;
+  document.getElementById("quiz-question").textContent = `Hvad betyder "${correctItem.kr}"?`;
+
+  const optsContainer = document.getElementById("quiz-options");
+  optsContainer.innerHTML = options.map(opt => `
+    <button class="quiz-opt" onclick="checkQuizAnswer(this, ${opt.kr === correctItem.kr})">${opt.da}</button>
+  `).join("");
+}
+
+function checkQuizAnswer(btn, isCorrect) {
+  const buttons = document.querySelectorAll("#quiz-options .quiz-opt");
+  buttons.forEach(b => b.disabled = true);
+  quizTotal++;
+  if (isCorrect) {
+    quizCorrect++;
+    btn.classList.add("correct");
+    btn.textContent += " ✅";
+  } else {
+    btn.classList.add("wrong");
+    btn.textContent += " ❌";
+  }
+  document.getElementById("quiz-score").textContent = `Rigtige: ${quizCorrect} / ${quizTotal}`;
+}
+
+function switchView(viewName, btn) {
+  document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
+  document.getElementById("view-" + viewName).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Tegn bælter, pensum og quiz med det samme (uanset om IndexedDB er blokeret)
+renderBelts();
+renderPensumCatalog();
+updateSelectedBeltHeader();
+renderQuizPickerDropdown();
+renderPreviousBeltsSelector();
+nextQuizQuestion();
+
+// Åbn medie-biblioteket sikkert i baggrunden
+try { UserMediaDB.init(); } catch (e) {}
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+</script>
+</body>
+</html>
